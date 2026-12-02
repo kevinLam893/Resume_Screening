@@ -33,10 +33,11 @@
 | 架构 | Modular Monolith | CONFIRMED |
 | ORM | SQLAlchemy 2.x | BASELINE |
 | Cache / Queue | 初期不引入 Redis / MQ | BASELINE |
-| AI | LLMAdapter / EmbeddingAdapter（OpenAI 兼容） | BASELINE |
-| 文档解析 | PyMuPDF + python-docx | BASELINE |
+| AI | LLMAdapter / EmbeddingAdapter（OpenAI 兼容；开发期硅基流动 DeepSeek-V3 + bge-m3/1024） | BASELINE |
+| 文档解析 | PyMuPDF（版面坐标）+ python-docx | BASELINE |
 | RPA | Playwright Collector 适配器 | BASELINE |
 | 邮箱 | IMAP 定时拉取 | BASELINE |
+| 对话 | 意图识别后混合检索 | BASELINE |
 
 ## 5. 核心模块
 

@@ -1,6 +1,7 @@
 # 简历 AI 管理系统（Resume Screening）
 
-> 先通过本 README 找到对应端的文档，不需要让所有 AI 工具一次读取全部文件。
+> 先通过本 README 找到对应端的文档，不需要让所有 AI 工具一次读取全部文件。  
+> **换机 / 新 AI 对话**：务必先读 `docs/governance/HANDOFF.md` 与 `docs/development/development-progress.md`。
 
 ## 1. 端与目录导航
 
@@ -13,6 +14,7 @@
 | 跨端架构 / 公共决策 | `docs/shared/`、`docs/governance/` |
 | 开发进度 / 任务 | `docs/development/backlog.md`、`docs/development/development-progress.md`、`docs/development/DEVELOPMENT_ROADMAP.md` |
 | 运维 | `docs/ops/SERVER_COMMANDS.md` |
+| 换机交接 | `docs/governance/HANDOFF.md` |
 
 ## 2. 项目根目录
 
@@ -42,32 +44,46 @@ docs/
 ## 4. 本地快速启动
 
 ```text
-# 启动 Postgres（含 pgvector）
-cd infra/docker
-docker compose up -d
-
-# 后端
+# 1) 后端环境
 cd backend/api-server
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-copy .env.example .env
-alembic upgrade head
-uvicorn app.main:app --reload --port 8000
+copy .env.example .env          # macOS/Linux: cp .env.example .env
+# 编辑 .env：DATABASE_URL、LLM_*、EMBEDDING_*（密钥不进 Git）
 
-# 前端
+alembic upgrade head
+uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+
+# 2) 前端（另开终端）
 cd apps/admin-web
 npm install
 npm run dev
 ```
 
-健康检查：`GET http://localhost:8000/api/v1/health`
+- 前端：http://127.0.0.1:5173 （Vite 代理 `/api` → `127.0.0.1:8000`）
+- 健康检查：`GET http://127.0.0.1:8000/api/v1/health`
+- 可选本地 Postgres：`cd infra/docker && docker compose up -d`（需能拉 `pgvector/pgvector` 镜像）；当前联调也可用已建好的远程库
+
+### AI 配置提示（硅基流动基线）
+
+```env
+LLM_BASE_URL=https://api.siliconflow.cn/v1
+LLM_API_KEY=sk-...
+LLM_MODEL=deepseek-ai/DeepSeek-V3
+EMBEDDING_BASE_URL=https://api.siliconflow.cn/v1
+EMBEDDING_API_KEY=sk-...
+EMBEDDING_MODEL=BAAI/bge-m3
+EMBEDDING_DIMENSIONS=1024
+```
+
+切片默认：`CHUNK_SIZE=800`、`CHUNK_OVERLAP=120`（可在 `.env` 覆盖）。
 
 ## 5. 技术基线摘要
 
 - 后端：Python + FastAPI，模块化单体
 - 前端：Vue 3 + TypeScript + Vite + Element Plus
-- 数据库：PostgreSQL + pgvector + Alembic
-- 入库：人工上传 / URL（Boss·智联 RPA）/ 邮箱 IMAP
-- 检索：结构化过滤 + 向量混合检索 + 对话式查简历
+- 数据库：PostgreSQL + pgvector + Alembic（向量维度 1024）
+- 入库：人工上传 / URL（Boss·智联 RPA / Playwright）/ 邮箱 IMAP
+- 检索：意图识别 → 结构化过滤 + 向量混合检索 + 对话总结
 - 定位：公司内部 HR 工具（少量账号），非多租户 SaaS
