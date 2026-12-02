@@ -32,7 +32,7 @@
 | DEC-013 | JWT Bearer 登录 | 内部少量账号足够 |
 | DEC-014 | 初期不引入 Redis / MQ / K8s | 控制 MVP 复杂度 |
 | DEC-015 | LLM / Embedding 经 Adapter，OpenAI 兼容接口 | 可切换 DeepSeek / OpenAI 等 |
-| DEC-016 | Embedding 默认维度 1536（text-embedding-3-small 兼容）；可经环境变量覆盖 | 与 pgvector 列维度一致 |
+| DEC-016 | Embedding 默认经硅基流动 `BAAI/bge-m3`，维度 1024；LLM 用 `deepseek-ai/DeepSeek-V3`；可经环境变量覆盖 | 与 pgvector 列维度一致；对话与向量同平台 |
 | DEC-017 | 文档解析：PyMuPDF + python-docx | PDF/Word 覆盖常见简历 |
 | DEC-018 | RPA：Playwright Collector；Boss / 智联分适配器；失败降级为保存 URL + 人工补录 | 不稳定站点不能阻塞主流程 |
 | DEC-019 | 邮箱：IMAP 轮询；`message_id` 幂等 | 避免重复入库 |

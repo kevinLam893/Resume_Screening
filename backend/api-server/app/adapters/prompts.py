@@ -16,3 +16,18 @@ SUMMARIZE_MATCHES_PROMPT = """你是 HR 助手。根据用户需求与候选简�
 用户需求：{query}
 候选人 JSON：{candidates}
 """
+
+INTENT_CLASSIFY_PROMPT = """判断用户输入意图，只输出 JSON：{{"intent":"resume_search"|"chitchat"|"other","reason":"简短原因"}}
+规则：
+- resume_search：在找人、查简历、按技能/年限/岗位筛选候选人
+- chitchat：打招呼、闲聊、问你是谁、讲笑话、天气等，与查简历无关
+- other：无法判断
+用户输入：
+{query}
+"""
+
+SCOPE_REFUSAL_REPLY = (
+    "我这边不能闲聊哦。我只能帮你按条件查找简历，"
+    "例如：「找 5 年以上 Java 后端」「有没有前端和 Vue 经验的候选人」。"
+    "直接告诉我岗位、技能或年限要求即可。"
+)

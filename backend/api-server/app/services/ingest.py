@@ -13,18 +13,28 @@ from app.services.parser import chunk_text, extract_text_from_file, structure_re
 from app.services import storage as storage_service
 
 
-async def index_resume(db: Session, resume: Resume) -> None:
+async def index_resume(db: Session, resume: Resume, *, force_reparse: bool = False) -> None:
     settings = get_settings()
     resume.status = "parsing"
     db.commit()
     try:
-        raw = resume.raw_text or ""
-        if not raw and resume.storage_path:
-            raw = extract_text_from_file(storage_service.resolve_path(resume.storage_path))
+        # Prefer original file so layout-aware PDF extraction can refresh bad parses.
+        raw = ""
+        if resume.storage_path:
+            try:
+                raw = extract_text_from_file(storage_service.resolve_path(resume.storage_path))
+            except Exception:
+                raw = ""
+        if not raw:
+            raw = resume.raw_text or ""
         structured = structure_resume(raw)
-        resume.name = resume.name or structured.get("name")
-        resume.email = resume.email or structured.get("email")
-        resume.phone = resume.phone or structured.get("phone")
+        # On reindex/force, overwrite structured fields; otherwise fill blanks only.
+        if force_reparse or not resume.name or resume.name in {"基本信息", "个人信息", "项目经验"}:
+            resume.name = structured.get("name") or resume.name
+        else:
+            resume.name = resume.name or structured.get("name")
+        resume.email = structured.get("email") or resume.email
+        resume.phone = structured.get("phone") or resume.phone
         resume.years_experience = structured.get("years_experience")
         resume.skills = structured.get("skills") or []
         resume.education = structured.get("education")

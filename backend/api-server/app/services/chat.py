@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 from app.adapters.llm import LLMAdapter
 from app.core.response import BusinessException
 from app.models.chat import ChatMessage, ChatSession
+from app.services.intent import classify_intent, scope_refusal_reply
 from app.services.search import hybrid_search
 
 
@@ -42,13 +43,20 @@ def list_messages(db: Session, session_id: int, user_id: int) -> list[ChatMessag
 
 async def send_message(db: Session, session_id: int, user_id: int, content: str) -> ChatMessage:
     session = get_session(db, session_id, user_id)
-    user_msg = ChatMessage(session_id=session.id, role="user", content=content)
+    text = (content or "").strip()
+    user_msg = ChatMessage(session_id=session.id, role="user", content=text)
     db.add(user_msg)
     db.commit()
 
-    matches, _filters = await hybrid_search(db, content)
     llm = LLMAdapter()
-    reply = await llm.summarize_matches(content, matches)
+    intent = await classify_intent(text, llm)
+    if intent != "resume_search":
+        reply = scope_refusal_reply()
+        matches: list = []
+    else:
+        matches, _filters = await hybrid_search(db, text)
+        reply = await llm.summarize_matches(text, matches)
+
     assistant = ChatMessage(
         session_id=session.id,
         role="assistant",
@@ -57,7 +65,7 @@ async def send_message(db: Session, session_id: int, user_id: int, content: str)
     )
     db.add(assistant)
     if session.title == "新会话":
-        session.title = content[:40]
+        session.title = text[:40] if intent == "resume_search" else "简历查询"
     db.commit()
     db.refresh(assistant)
     return assistant

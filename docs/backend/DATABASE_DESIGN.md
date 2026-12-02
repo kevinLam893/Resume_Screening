@@ -45,7 +45,7 @@ PostgreSQL + 扩展 `vector`（pgvector）。
 | resume_id | bigint FK | cascade |
 | chunk_index | int | |
 | content | text | |
-| embedding | vector(1536) | DEC-016 |
+| embedding | vector(1024) | DEC-016；默认 BAAI/bge-m3 |
 | created_at | timestamptz | |
 
 索引：`resume_id`；向量可用 IVFFlat / HNSW（数据量大后再建）。

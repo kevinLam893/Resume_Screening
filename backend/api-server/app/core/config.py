@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     embedding_base_url: str = "https://api.openai.com/v1"
     embedding_api_key: str = ""
     embedding_model: str = "text-embedding-3-small"
-    embedding_dimensions: int = 1536
+    embedding_dimensions: int = 1024
 
     seed_admin_username: str = "admin"
     seed_admin_password: str = "admin123"

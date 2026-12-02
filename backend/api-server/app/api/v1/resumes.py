@@ -108,6 +108,6 @@ async def reindex_resume(
     resume = db.get(Resume, resume_id)
     if not resume:
         raise BusinessException("简历不存在", code=40410, http_status=404)
-    await index_resume(db, resume)
+    await index_resume(db, resume, force_reparse=True)
     db.refresh(resume)
     return ok(ResumeOut.model_validate(resume, from_attributes=True).model_dump(by_alias=True))
