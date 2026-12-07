@@ -15,6 +15,7 @@
 | 开发进度 / 任务 | `docs/development/backlog.md`、`docs/development/development-progress.md`、`docs/development/DEVELOPMENT_ROADMAP.md` |
 | 运维 | `docs/ops/SERVER_COMMANDS.md` |
 | 换机交接 | `docs/governance/HANDOFF.md` |
+| 静态 UI Demo（导师确认稿） | `UI/README.md`、直接打开 `UI/index.html` |
 
 ## 2. 项目根目录
 

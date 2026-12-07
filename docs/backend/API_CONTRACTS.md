@@ -54,4 +54,9 @@ Base：`/api/v1`
 { "content": "找5年以上Java后端简历" }
 ```
 
-响应 `data` 含 assistant 消息与 `matches`（resumeId、score、reason）。
+响应 `data` 为 assistant 消息，主要字段：
+
+- `content`：摘要说明
+- `criteria`：条件回显（`yearsMin` / `skills` / `education` / `keywords` / `semanticQuery`）
+- `followUps`：追问 chips（`label` / `text`）
+- `matches[]`：`resumeId`、`name`、`yearsExperience`、`skills`、`score`、`rank`、`reason`、`hits`、`misses`、`highlights`

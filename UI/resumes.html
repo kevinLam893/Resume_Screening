@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>简历列表 · UI Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body data-page="resumes">
+  <div class="aurora-veil" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar></aside>
+    <main class="main">
+      <div class="hero-band topbar">
+        <div>
+          <p class="eyebrow">Resume Library</p>
+          <h1 class="page-title">简历列表</h1>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <div class="view-toggle" role="group" aria-label="视图切换">
+            <button class="btn active" type="button" data-view="cards" id="btn-cards">卡片</button>
+            <button class="btn" type="button" data-view="list" id="btn-list">列表</button>
+          </div>
+          <a class="btn" href="./ingest.html">导入简历</a>
+        </div>
+      </div>
+
+      <section class="panel toolbar">
+        <input class="field" id="q-keyword" placeholder="关键词：姓名 / 技能" />
+        <input class="field" id="q-years" placeholder="最低年限" style="width:120px" />
+        <select class="select" id="q-source">
+          <option value="">全部来源</option>
+          <option value="upload">上传</option>
+          <option value="url">URL</option>
+          <option value="email">邮箱</option>
+        </select>
+        <select class="select" id="q-status">
+          <option value="">状态：全部</option>
+          <option value="indexed">已入库</option>
+          <option value="failed">失败</option>
+        </select>
+        <button class="btn" type="button" id="btn-search">查询</button>
+        <button class="btn ghost" type="button" id="btn-reset">清空筛选</button>
+      </section>
+
+      <div class="result-summary panel" id="result-summary" style="margin-top:12px"></div>
+
+      <section class="card-grid" id="card-view" style="margin-top:16px"></section>
+
+      <section class="list-table-wrap hidden" id="list-view">
+        <table class="list-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>姓名</th>
+              <th>年限</th>
+              <th>岗位方向</th>
+              <th>技能</th>
+              <th>来源</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="list-body"></tbody>
+        </table>
+      </section>
+
+      <section class="empty-state panel hidden" id="empty-state" style="margin-top:16px">
+        <h3 class="empty-state__title">没有符合条件的简历</h3>
+        <p class="empty-state__text">当前筛选可能过严。可以试试：</p>
+        <div class="empty-state__actions" id="empty-actions"></div>
+      </section>
+
+      <section class="pager panel" style="margin-top:16px" id="pager">
+        <div class="note" id="pager-info">共 0 条</div>
+        <div class="pager-pages" id="pager-pages"></div>
+      </section>
+      <p class="note">支持「卡片 / 列表」切换、结果数回显与空态建议（Demo 假数据，每页 6 条）。</p>
+    </main>
+  </div>
+  <script src="./partials-nav.js"></script>
+  <script src="./assets/transition.js"></script>
+  <script src="./assets/resumes-demo.js"></script>
+</body>
+</html>

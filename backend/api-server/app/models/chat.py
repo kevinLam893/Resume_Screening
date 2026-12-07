@@ -34,6 +34,8 @@ class ChatMessage(Base):
     role: Mapped[str] = mapped_column(String(16), nullable=False)
     content: Mapped[str] = mapped_column(Text, nullable=False)
     matches: Mapped[Optional[list[Any]]] = mapped_column(JSONB)
+    criteria: Mapped[Optional[dict[str, Any]]] = mapped_column(JSONB)
+    follow_ups: Mapped[Optional[list[Any]]] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
 
     session: Mapped["ChatSession"] = relationship(back_populates="messages")

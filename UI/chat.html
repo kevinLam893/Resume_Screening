@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 对话检索 · UI Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body data-page="chat">
+  <div class="aurora-veil" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar></aside>
+    <main class="main">
+      <div class="hero-band topbar">
+        <div>
+          <p class="eyebrow">Chat Search</p>
+          <h1 class="page-title">AI 对话检索</h1>
+        </div>
+      </div>
+
+      <section class="chat-layout">
+        <aside class="panel session-list">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong>会话</strong>
+            <button class="btn ghost" type="button" style="padding:6px 10px;">新建</button>
+          </div>
+          <div class="session-item active">找 5 年以上 Java</div>
+          <div class="session-item">前端 Vue 候选人</div>
+          <div class="session-item">AI / RAG 方向</div>
+        </aside>
+
+        <section class="panel chat-main">
+          <div class="messages" id="messages">
+            <div class="bubble user">找 5 年以上 Java 后端，最好有高并发或清结算经验</div>
+
+            <div class="bubble assistant">
+              <div class="criteria-echo" id="seed-criteria-echo"></div>
+              <div class="assistant-intro">
+                已按权重排序：硬条件命中（年限/技能）优先，其次语义相关度，再补充业务亮点。以下每位候选人单独成卡，并可进入详情。
+              </div>
+
+              <div class="match-stack">
+                <article class="person-card" data-seed-person="王浩然" style="animation-delay:.02s">
+                  <div class="person-card-head">
+                    <div>
+                      <h3 style="margin:0 0 4px;font-family:var(--font-display);font-size:22px;">王浩然</h3>
+                      <div class="meta"><span>Java 后端</span><span>8 年</span><span class="score">匹配分 0.93</span></div>
+                    </div>
+                    <span class="rank-badge">Top 1</span>
+                  </div>
+                  <div class="fit-flags"></div>
+                  <div class="tags">
+                    <span class="tag">Java</span><span class="tag">Spring Cloud</span><span class="tag">Kafka</span><span class="tag">支付清结算</span>
+                  </div>
+                  <ul class="highlights">
+                    <li>硬条件完全命中：8 年经验 ≥ 5 年，主技能 Java</li>
+                    <li>有日均千万级订单清结算链路经验，和高并发场景匹配</li>
+                    <li>做过服务拆分与分库分表，适合后端核心岗</li>
+                  </ul>
+                  <div class="person-card-foot">
+                    <span class="note">权重：硬条件 > 语义分 > 附加亮点</span>
+                    <a class="btn ghost" href="./resume-detail.html?id=2">查看简历详情</a>
+                  </div>
+                </article>
+
+                <article class="person-card" data-seed-person="林凯" style="animation-delay:.08s">
+                  <div class="person-card-head">
+                    <div>
+                      <h3 style="margin:0 0 4px;font-family:var(--font-display);font-size:22px;">林凯</h3>
+                      <div class="meta"><span>Java / AI 应用</span><span>11 年</span><span class="score">匹配分 0.88</span></div>
+                    </div>
+                    <span class="rank-badge">Top 2</span>
+                  </div>
+                  <div class="fit-flags"></div>
+                  <div class="tags">
+                    <span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">RAG</span><span class="tag">FastAPI</span>
+                  </div>
+                  <ul class="highlights">
+                    <li>年限突出（11 年），Java 后端功底扎实</li>
+                    <li>额外亮点：RAG / LLM 应用落地，利于智能化业务</li>
+                    <li>大型零售 App 后端与云上部署经验完整</li>
+                  </ul>
+                  <div class="person-card-foot">
+                    <span class="note">排在第 2：Java 命中强，但清结算证据弱于 Top 1</span>
+                    <a class="btn ghost" href="./resume-detail.html?id=1">查看简历详情</a>
+                  </div>
+                </article>
+
+                <article class="person-card" data-seed-person="孙博文" style="animation-delay:.14s">
+                  <div class="person-card-head">
+                    <div>
+                      <h3 style="margin:0 0 4px;font-family:var(--font-display);font-size:22px;">孙博文</h3>
+                      <div class="meta"><span>Go 后端</span><span>5 年</span><span class="score">匹配分 0.71</span></div>
+                    </div>
+                    <span class="rank-badge">Top 3</span>
+                  </div>
+                  <div class="fit-flags"></div>
+                  <div class="tags">
+                    <span class="tag">Go</span><span class="tag">Kubernetes</span><span class="tag">网关</span>
+                  </div>
+                  <ul class="highlights">
+                    <li>年限刚好达标，云原生与网关经验强</li>
+                    <li>Java 不是主栈，匹配度低于前两位</li>
+                    <li>可作为高并发基础架构备选</li>
+                  </ul>
+                  <div class="person-card-foot">
+                    <span class="note">相关但非最贴合，权重靠后</span>
+                    <a class="btn ghost" href="./resume-detail.html?id=8">查看简历详情</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="followup-chips" id="followup-chips" aria-label="追问快捷选项"></div>
+          <form class="composer" id="chat-form">
+            <textarea class="area" id="chat-input" rows="2" placeholder="例如：找 5 年以上 Java；输入「你好」可看拒闲聊效果"></textarea>
+            <button class="btn" type="submit">发送</button>
+          </form>
+          <p class="note">Demo：条件回显 + 命中标签 + 分步查询 + 追问 chips（静态假数据）。</p>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="./partials-nav.js"></script>
+  <script src="./assets/transition.js"></script>
+  <script src="./assets/app.js"></script>
+</body>
+</html>

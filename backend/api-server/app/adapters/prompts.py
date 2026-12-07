@@ -10,11 +10,11 @@ EXTRACT_FILTERS_PROMPT = """你是招聘助手。根据用户的中文需求，�
 """
 
 SUMMARIZE_MATCHES_PROMPT = """你是 HR 助手。根据用户需求与候选简历摘要，用中文回复：
-1) 简短说明找到了哪些人
-2) 每人一句话理由
+1) 简短说明找到了哪些人（必须按候选人 JSON 的原有顺序介绍，不要自行重排）
+2) 每人一句话理由，优先引用其 hits / highlights
 禁止捏造简历中不存在的信息。若无候选人，说明并建议放宽条件。
 用户需求：{query}
-候选人 JSON：{candidates}
+候选人 JSON（已按匹配优先级排序）：{candidates}
 """
 
 INTENT_CLASSIFY_PROMPT = """判断用户输入意图，只输出 JSON：{{"intent":"resume_search"|"chitchat"|"other","reason":"简短原因"}}

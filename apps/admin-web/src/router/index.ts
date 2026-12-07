@@ -13,7 +13,6 @@ const router = createRouter({
         { path: 'resumes', component: () => import('@/views/resumes/ResumeListView.vue') },
         { path: 'resumes/:id', component: () => import('@/views/resumes/ResumeDetailView.vue') },
         { path: 'ingest', component: () => import('@/views/ingest/IngestView.vue') },
-        { path: 'jobs', component: () => import('@/views/ingest/JobsView.vue') },
         { path: 'chat', component: () => import('@/views/chat/ChatView.vue') },
         { path: 'users', component: () => import('@/views/system/UsersView.vue') },
       ],

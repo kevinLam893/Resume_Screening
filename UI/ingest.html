@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>导入简历 · UI Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body data-page="ingest">
+  <div class="aurora-veil" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar></aside>
+    <main class="main">
+      <div class="hero-band topbar">
+        <div>
+          <p class="eyebrow">Ingest</p>
+          <h1 class="page-title">导入简历</h1>
+        </div>
+      </div>
+
+      <section class="card-grid">
+        <article class="panel">
+          <h3 style="margin-top:0;font-family:var(--font-display);">人工上传</h3>
+          <div class="dropzone">拖拽 PDF / Word / TXT 到此处<br />或点击选择文件（Demo 不实际上传）</div>
+          <button class="btn" type="button" style="margin-top:12px;">开始入库</button>
+        </article>
+
+        <article class="panel">
+          <h3 style="margin-top:0;font-family:var(--font-display);">URL / RPA 抓取</h3>
+          <div class="stack">
+            <input class="field" placeholder="https://..." />
+            <select class="select">
+              <option>通用页面</option>
+              <option>Boss 直聘</option>
+              <option>智联招聘</option>
+            </select>
+            <button class="btn" type="button">抓取入库</button>
+          </div>
+          <p class="note">失败时降级保存 URL，不阻塞人工上传主流程。</p>
+        </article>
+
+        <article class="panel">
+          <h3 style="margin-top:0;font-family:var(--font-display);">邮箱同步</h3>
+          <p class="note">从 IMAP 拉取未读附件。Demo 仅展示布局。</p>
+          <button class="btn ghost" type="button">立即同步</button>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="./partials-nav.js"></script>
+</body>
+</html>

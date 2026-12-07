@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>简历详情 · UI Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,650&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body data-page="detail" class="page-arrive">
+  <div class="aurora-veil" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" data-sidebar></aside>
+    <main class="main">
+      <div class="hero-band topbar">
+        <div>
+          <p class="eyebrow">Resume Detail</p>
+          <h1 class="page-title">简历详情 · 王浩然</h1>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <a class="btn ghost" href="./resumes.html">返回列表</a>
+          <button class="btn ghost" type="button">重新索引</button>
+          <button class="btn danger" type="button">删除</button>
+        </div>
+      </div>
+
+      <section class="detail-grid">
+        <article class="panel">
+          <h3 style="margin-top:0;font-family:var(--font-display);">结构化信息</h3>
+          <dl class="kv">
+            <dt>姓名</dt><dd>王浩然</dd>
+            <dt>年限</dt><dd>8 年</dd>
+            <dt>学历</dt><dd>本科</dd>
+            <dt>来源</dt><dd>人工上传</dd>
+            <dt>状态</dt><dd>已入库</dd>
+            <dt>技能</dt><dd>Java、Spring Cloud、Kafka、MySQL、Redis</dd>
+          </dl>
+          <h4 style="margin:18px 0 8px;">匹配亮点（示意）</h4>
+          <ul class="highlights">
+            <li>硬条件命中：Java + 5 年以上</li>
+            <li>支付清结算核心链路经验，业务权重高</li>
+            <li>有分库分表与服务拆分落地证据</li>
+          </ul>
+          <div class="stack" style="margin-top:16px;">
+            <textarea class="area" rows="3" placeholder="HR 备注"></textarea>
+            <button class="btn" type="button">保存备注</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h3 style="margin-top:0;font-family:var(--font-display);">原文摘要</h3>
+          <p class="note">2020.05 - 至今 蓝桥金服 高级 Java 工程师。负责支付清结算核心链路，日均千万级订单；设计分库分表与消息最终一致性方案……</p>
+          <textarea class="area" rows="18" readonly>王浩然
+Java 后端开发工程师 | 8年经验
+
+专业技能
+- 精通 Java、Spring Boot、Spring Cloud、MyBatis-Plus
+- 熟悉 MySQL、PostgreSQL、Redis、Kafka
+
+工作经历
+2020.05 - 至今  蓝桥金服  高级 Java 工程师
+- 负责支付清结算核心链路，日均千万级订单
+- 设计分库分表与消息最终一致性方案</textarea>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="./partials-nav.js"></script>
+  <script src="./assets/transition.js"></script>
+</body>
+</html>

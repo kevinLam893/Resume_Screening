@@ -4,7 +4,7 @@ from app.adapters.llm import LLMAdapter
 from app.core.response import BusinessException
 from app.models.chat import ChatMessage, ChatSession
 from app.services.intent import classify_intent, scope_refusal_reply
-from app.services.search import hybrid_search
+from app.services.search import build_follow_ups, hybrid_search, normalize_criteria
 
 
 def create_session(db: Session, user_id: int, title: str = "新会话") -> ChatSession:
@@ -50,11 +50,15 @@ async def send_message(db: Session, session_id: int, user_id: int, content: str)
 
     llm = LLMAdapter()
     intent = await classify_intent(text, llm)
+    criteria = None
+    follow_ups = None
     if intent != "resume_search":
         reply = scope_refusal_reply()
         matches: list = []
     else:
-        matches, _filters = await hybrid_search(db, text)
+        matches, filters = await hybrid_search(db, text)
+        criteria = normalize_criteria(filters)
+        follow_ups = build_follow_ups(filters, matches)
         reply = await llm.summarize_matches(text, matches)
 
     assistant = ChatMessage(
@@ -62,6 +66,8 @@ async def send_message(db: Session, session_id: int, user_id: int, content: str)
         role="assistant",
         content=reply,
         matches=matches,
+        criteria=criteria,
+        follow_ups=follow_ups,
     )
     db.add(assistant)
     if session.title == "新会话":
